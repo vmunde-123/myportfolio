@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cybersecurity Portfolio</title>
+
+    <style>
+        /* =========================
+           BASIC SETTINGS
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #050b14;
+            color: #d7e3f4;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           COLORS
+        ========================== */
+
+        :root {
+            --background: #050b14;
+            --card: #0b1422;
+            --cyan: #00f0ff;
+            --green: #00ff88;
+            --text: #d7e3f4;
+            --muted: #8b9bb0;
+            --border: #183047;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            background: rgba(5, 11, 20, 0.95);
+            border-bottom: 1px solid var(--border);
+
+            padding: 18px 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cyan);
+            text-shadow: 0 0 10px var(--cyan);
+        }
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================== */
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 90px 20px;
+        }
+
+        h2 {
+            color: var(--cyan);
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        h2::before {
+            content: "> ";
+            color: var(--green);
+        }
+
+        p {
+            color: var(--muted);
+        }
+
+        /* =========================
+           HOME
+        ========================== */
+
+        #home {
+            min-height: 90vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(0, 240, 255, 0.08),
+                    transparent 45%
+                );
+        }
+
+        .terminal-text {
+            color: var(--green);
+            font-family: monospace;
+            margin-bottom: 15px;
+        }
+
+        #home h1 {
+            font-size: 55px;
+            color: white;
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 0 10px rgba(0, 240, 255, 0.4);
+        }
+
+        #home h1 span {
+            color: var(--cyan);
+        }
+
+        #home p {
+            max-width: 600px;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        /* =========================
+           BUTTON
+        ========================== */
+
+        .button {
+            display: inline-block;
+
+            padding: 12px 25px;
+
+            color: #050b14;
+            background-color: var(--cyan);
+
+            text-decoration: none;
+            font-weight: bold;
+
+            border-radius: 5px;
+
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background-color: var(--green);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           ABOUT
+        ========================== */
+
+        #about {
+            border-top: 1px solid var(--border);
+        }
+
+        .about-box {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* =========================
+           SKILLS
+        ========================== */
+
+        .skills {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(150px, 1fr));
+
+            gap: 15px;
+        }
+
+        .skill {
+            background-color: var(--card);
+
+            border: 1px solid var(--border);
+
+            padding: 20px;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            color: var(--cyan);
+
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            border-color: var(--cyan);
+
+            box-shadow:
+                0 0 15px rgba(0, 240, 255, 0.15);
+
+            transform: translateY(-5px);
+        }
+
+        /* =========================
+           PROJECTS
+        ========================== */
+
+        .projects {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 20px;
+        }
+
+        .project {
+            background-color: var(--card);
+
+            border: 1px solid var(--border);
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+
+            border-color: var(--cyan);
+
+            box-shadow:
+                0 0 20px rgba(0, 240, 255, 0.12);
+        }
+
+        .project h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .project h3::before {
+            content: "[+] ";
+            color: var(--green);
+            font-family: monospace;
+        }
+
+        .project-tag {
+            display: inline-block;
+
+            margin-top: 15px;
+            padding: 5px 10px;
+
+            border: 1px solid var(--green);
+
+            color: var(--green);
+
+            border-radius: 4px;
+
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        #contact {
+            text-align: center;
+        }
+
+        .contact-box {
+            background-color: var(--card);
+
+            border: 1px solid var(--border);
+
+            padding: 35px;
+
+            border-radius: 10px;
+        }
+
+        .contact-box p {
+            margin: 10px 0;
+        }
+
+        .contact-box a {
+            color: var(--cyan);
+            text-decoration: none;
+        }
+
+        .contact-box a:hover {
+            color: var(--green);
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            border-top: 1px solid var(--border);
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: var(--muted);
+
+            font-family: monospace;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 600px) {
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            #home h1 {
+                font-size: 38px;
+            }
+
+            #home p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 65px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+
+    <!-- Home -->
+    <section id="home">
+
+        <div class="terminal-text">
+            &gt; system.init()
+        </div>
+
+        <h1>
+            Hi, I'm <span>Vaishnavi Munde!!!</span>
+        </h1>
+
+        <p>
+            Cybersecurity enthusiast and beginner web developer
+            passionate about security, technology, and building
+            useful digital experiences.
+        </p>
+
+        <a href="#projects" class="button">
+            View My Projects
+        </a>
+
+    </section>
+
+
+    <!-- About -->
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <div class="about-box">
+
+            <p>
+                I'm a student of entc of pict college,and now i am in third year.
+            </p>
+
+            <br>
+
+            <p>
+                I'm currently learning HTML, CSS, JavaScript, Linux,
+                networking, and cybersecurity fundamentals.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Skills -->
+    <section id="skills">
+
+        <h2>Skills</h2>
+
+        <div class="skills">
+
+            <div class="skill">HTML</div>
+
+            <div class="skill">CSS</div>
+
+            <div class="skill">JavaScript</div>
+
+            <div class="skill">Linux</div>
+
+            <div class="skill">Networking</div>
+
+            <div class="skill">Cybersecurity</div>
+
+            <div class="skill">java</div>
+
+            <div class="skill">dsa</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Projects -->
+    <section id="projects">
+
+        <h2>Projects</h2>
+
+        <div class="projects">
+
+            <div class="project">
+
+                <h3>Security Dashboard</h3>
+
+                <p>
+                    A simple dashboard concept for displaying
+                    security-related information and system status.
+                </p>
+
+                <span class="project-tag">
+                    HTML / CSS
+                </span>
+
+            </div>
+
+
+            <div class="project">
+
+                <h3>Portfolio Website</h3>
+
+                <p>
+                    A responsive personal portfolio designed with
+                    a modern cybersecurity-inspired interface.
+                </p>
+
+                <span class="project-tag">
+                    HTML / CSS
+                </span>
+
+            </div>
+
+             <div class="project">
+
+                <h3>pict website</h3>
+
+                <p>
+                    it is an top tier 1 engineering college in pune.
+                </p>
+
+                <span class="project-tag">
+                    HTML / CSS
+                </span>
+
+            </div>
+
+
+            <div class="project">
+
+                <h3>Network Scanner</h3>
+
+                <p>
+                    A beginner networking project created to learn
+                    about hosts, ports, and network fundamentals.
+                </p>
+
+                <span class="project-tag">
+                    Python
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact -->
+    <section id="contact">
+
+        <h2>Contact</h2>
+
+        <div class="contact-box">
+
+            <p>
+                Interested in working together or connecting?
+            </p>
+
+            <p>
+                Email:
+                <a href="mailto:vmunde569@gmail.com">
+                    vmunde569@gmail.com
+                </a>
+            </p>
+
+            <p>
+                GitHub:
+                <a href="#">
+                    vmunde/github.com
+                </a>
+            </p>
+
+            <p>
+                LinkedIn:
+                <a href="#">
+                    linkedin.com/in/vaishnavi
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            &copy; 2026 Your Name | Built with HTML & CSS
+        </p>
+
+    </footer>
+
+</body>
+</html>
